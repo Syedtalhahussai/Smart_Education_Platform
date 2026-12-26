@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Student Detail | EduPulse AI{% endblock %}
+{% block nav %}{% include "teacher/_nav.html" %}{% endblock %}
+{% block content %}
+  <div class="card" style="margin-top:18px;">
+    <h3>Student Detail</h3>
+    {% if student %}
+      <p><strong>Name:</strong> {{ student.name }}</p>
+      <p><strong>Risk Status:</strong> {{ student.risk }}</p>
+      <p><strong>Weak Topics:</strong> {{ student.weak_topics|default:"N/A" }}</p>
+      {% if plan_output %}<pre>{{ plan_output }}</pre>{% endif %}
+    {% else %}
+      <p>Student record not found.</p>
+    {% endif %}
+    <a href="{% url 'teacher_students' %}">Back to Students</a>
+  </div>
+{% endblock %}

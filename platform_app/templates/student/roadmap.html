@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Study Roadmap Agent | EduPulse AI{% endblock %}
+{% block nav %}{% include "student/_nav.html" %}{% endblock %}
+{% block content %}
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+  <div class="card" style="margin-top:18px;">
+    <h3>Agentic AI Roadmap &amp; Tool Planner</h3>
+    <form method="post">
+      {% csrf_token %}
+      <input type="text" name="subject" placeholder="Subject (e.g., Machine Learning)" required>
+      <input type="number" step="any" name="study_hours" placeholder="Study Hours" required>
+      <input type="number" step="any" name="attendance" placeholder="Attendance %" required>
+      <input type="number" step="any" name="assignments" placeholder="Assignments %" required>
+      <input type="number" step="any" name="exam_score" placeholder="Current Exam Score" required>
+      <input type="number" name="target_score" value="80" placeholder="Target Score">
+      <input type="number" name="days" value="7" placeholder="Roadmap Days">
+      <button type="submit">Execute Multi-Tool Agent</button>
+    </form>
+    {% if roadmap_agent %}<pre>{{ roadmap_agent }}</pre>{% endif %}
+  </div>
+{% endblock %}

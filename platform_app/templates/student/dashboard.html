@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard | EduPulse AI{% endblock %}
+{% block nav %}{% include "student/_nav.html" %}{% endblock %}
+{% block content %}
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+  {% if eda_summary %}
+    <div class="stats-grid">
+      <div class="stat"><span>Clean Records</span><strong>{{ eda_summary.clean_rows }}</strong></div>
+      <div class="stat"><span>Dataset Avg</span><strong>{{ eda_summary.mean_score }}</strong></div>
+      <div class="stat"><span>At-Risk Rows</span><strong>{{ eda_summary.at_risk_count }}</strong></div>
+      <div class="stat"><span>ML R² Score</span><strong>{{ eda_summary.reg_r2 }}</strong></div>
+      <div class="stat"><span>Risk Classifier Acc</span><strong>{{ eda_summary.clf_accuracy }}</strong></div>
+    </div>
+  {% endif %}
+  <div class="grid-2">
+    <div class="card">
+      <h3>Quick Actions</h3>
+      <p><a href="{% url 'student_analytics' %}">Open ML Analytics &amp; Prediction</a></p>
+      <p><a href="{% url 'student_assistant' %}">Open AI Study Assistant</a></p>
+      <p><a href="{% url 'student_roadmap' %}">Open Agent Study Roadmap</a></p>
+      <p><a href="{% url 'student_documents' %}">Upload Document for DL Classification</a></p>
+    </div>
+    <div class="card">
+      <h3>Recent Quiz Attempts</h3>
+      <table>
+        <thead><tr><th>Topic</th><th>Score</th><th>Total</th><th>Date</th></tr></thead>
+        <tbody>
+          {% for a in attempts %}
+            <tr>
+              <td>{{ a.topic }}</td>
+              <td>{{ a.score }}%</td>
+              <td>{{ a.total }}</td>
+              <td>{{ a.created_at }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="4">No quiz attempts yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Quiz Management | EduPulse AI{% endblock %}
+{% block nav %}{% include "teacher/_nav.html" %}{% endblock %}
+{% block content %}
+  {% if message %}<div class="result-pill">{{ message }}</div>{% endif %}
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+  <div class="grid-2">
+    <div class="card">
+      <h3>Create Manual Quiz</h3>
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="mode" value="manual">
+        <label for="manual-title">Quiz Title</label>
+        <input id="manual-title" type="text" name="title" placeholder="Quiz Title" required>
+        <label for="manual-topic">Topic</label>
+        <input id="manual-topic" type="text" name="topic" placeholder="Topic" required>
+        <label for="manual-question">Question Prompt</label>
+        <textarea id="manual-question" name="question" rows="2" placeholder="Question prompt" required></textarea>
+        <input type="text" name="option_a" placeholder="Option A" required>
+        <input type="text" name="option_b" placeholder="Option B" required>
+        <input type="text" name="option_c" placeholder="Option C" required>
+        <input type="text" name="option_d" placeholder="Option D" required>
+        <input type="text" name="correct_option" placeholder="Correct Option (A/B/C/D)" required>
+        <button type="submit">Save Quiz</button>
+      </form>
+    </div>
+    <div class="card">
+      <h3>Generate AI MCQs</h3>
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="mode" value="ai">
+        <label for="ai-topic">Topic for AI MCQs</label>
+        <input id="ai-topic" type="text" name="topic" placeholder="Topic for AI MCQs" required>
+        <label for="ai-count">Number of MCQs</label>
+        <input id="ai-count" type="number" name="count" value="5" min="1" max="15" required>
+        <button type="submit">Generate MCQs</button>
+      </form>
+      {% if ai_mcqs %}<pre>{{ ai_mcqs }}</pre>{% endif %}
+    </div>
+  </div>
+{% endblock %}

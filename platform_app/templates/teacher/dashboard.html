@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Teacher Dashboard | EduPulse AI{% endblock %}
+{% block nav %}{% include "teacher/_nav.html" %}{% endblock %}
+{% block content %}
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+  <div class="stats-grid">
+    <div class="stat"><span>Total Students</span><strong>{{ total_students|default:0 }}</strong></div>
+    <div class="stat"><span>At-Risk Students</span><strong>{{ at_risk_count|default:0 }}</strong></div>
+    <div class="stat"><span>Class Avg Score</span><strong>{{ avg_score|default:"-" }}</strong></div>
+    <div class="stat"><span>Active Quizzes</span><strong>{{ quiz_count|default:0 }}</strong></div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Class Performance Overview</h3>
+      {% if chart_summary %}<pre>{{ chart_summary }}</pre>{% else %}<p>Graphs/metrics view ready for dataset context.</p>{% endif %}
+    </div>
+    <div class="card">
+      <h3>Quick Links</h3>
+      <p><a href="{% url 'teacher_students' %}">View Students &amp; At-Risk List</a></p>
+      <p><a href="{% url 'teacher_quizzes' %}">Create or Generate AI Quiz</a></p>
+    </div>
+  </div>
+{% endblock %}

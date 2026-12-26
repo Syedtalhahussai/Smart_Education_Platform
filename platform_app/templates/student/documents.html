@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Document Classification | EduPulse AI{% endblock %}
+{% block nav %}{% include "student/_nav.html" %}{% endblock %}
+{% block content %}
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+  <div class="card" style="margin-top:18px;">
+    <h3>Deep Learning Document Classification</h3>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <input type="text" name="subject_hint" placeholder="Subject / Topic hint (optional)">
+      <textarea name="doc_text" rows="3" placeholder="Paste document text for subject classification (optional)"></textarea>
+      <input type="file" name="doc_image" accept="image/*,.pdf,.txt">
+      <button type="submit">Run DL Classification</button>
+    </form>
+    {% if dl_result %}<pre>{{ dl_result }}</pre>{% endif %}
+  </div>
+{% endblock %}

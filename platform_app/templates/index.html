@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Home | EduPulse AI{% endblock %}
+{% block nav %}
+<header class="nav">
+  <div class="brand">
+    <div class="logo-mark" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M12 3L21 8L12 13L3 8L12 3Z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M6.5 11.2V16.5C6.5 18.6 9 20.5 12 20.5C15 20.5 17.5 18.6 17.5 16.5V11.2" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="brand-copy">
+      <h2>EduPulse AI</h2>
+      <div class="brand-meta"><span class="dot"></span><span>Smart Education Platform</span></div>
+    </div>
+  </div>
+  <nav class="nav-links">
+    <a href="{% url 'register' %}">Register</a>
+    <a href="{% url 'portal_login' %}" class="primary-link">Login</a>
+  </nav>
+</header>
+{% endblock %}
+{% block content %}
+<div class="card" style="margin-top:22px;">
+  <h1>AI-Powered Student &amp; Teacher Portal</h1>
+  <p>Performance analytics, at-risk detection, document classification, GenAI study studio, and multi-tool roadmap agent.</p>
+  <div class="grid-2">
+    <div class="card home-card">
+      <div>
+        <h3>For Students</h3>
+        <p>ML score prediction, AI study assistant, quizzes, roadmaps, and document classification.</p>
+      </div>
+      <div class="card-actions">
+        <a href="{% url 'portal_login' %}" class="primary-link">Student Login</a>
+      </div>
+    </div>
+    <div class="card home-card">
+      <div>
+        <h3>For Teachers</h3>
+        <p>Class analytics, at-risk students list, student detail, and manual + AI quiz builder.</p>
+      </div>
+      <div class="card-actions">
+        <a href="{% url 'register' %}" class="secondary-link">Create Account</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Quizzes | EduPulse AI{% endblock %}
+{% block nav %}{% include "student/_nav.html" %}{% endblock %}
+{% block content %}
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+  <div class="card" style="margin-top:18px;">
+    <h3>Available Quizzes</h3>
+    {% for q in quizzes %}
+      <div class="card" style="margin-top:12px;">
+        <h4>{{ q.title }} ({{ q.topic }})</h4>
+        <form method="post">
+          {% csrf_token %}
+          <input type="hidden" name="topic" value="{{ q.topic }}">
+          <input type="hidden" name="quiz_id" value="{{ q.id }}">
+          {% for item in q.questions.all %}
+            <div style="margin-top:14px;">
+              <p><strong>Q{{ forloop.counter }}.</strong> {{ item.q }}</p>
+              {% for opt in item.options %}
+                <label style="display:block; margin-top:6px;">
+                  <input type="radio" name="{{ item.id }}" value="{{ opt }}" required> {{ opt }}
+                </label>
+              {% endfor %}
+            </div>
+          {% endfor %}
+          <button type="submit">Submit Quiz</button>
+        </form>
+      </div>
+    {% empty %}
+      <p>No quizzes available right now.</p>
+    {% endfor %}
+  </div>
+
+  {% if attempts %}
+    <div class="card" style="margin-top:18px;">
+      <h3>Recent Attempts</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Topic</th>
+            <th>Score</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for a in attempts %}
+            <tr>
+              <td>{{ a.topic }}</td>
+              <td>{{ a.score }} / {{ a.total }}</td>
+              <td>{{ a.created_at|date:"M d, H:i" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+{% endblock %}

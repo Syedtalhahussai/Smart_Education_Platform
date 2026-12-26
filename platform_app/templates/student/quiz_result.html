@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Quiz Result | EduPulse AI{% endblock %}
+{% block nav %}{% include "student/_nav.html" %}{% endblock %}
+{% block content %}
+  <div class="card" style="margin-top:18px;">
+    <h3>Quiz Result</h3>
+    {% if attempt %}
+      <div class="result-pill">
+        Topic: {{ attempt.topic }} | Score: {{ attempt.score }}% | Total Questions: {{ attempt.total }}
+      </div>
+    {% else %}
+      <div class="error">
+        Quiz result nahi mila. Pehle ek quiz submit karein ya Recent Attempts check karein.
+      </div>
+    {% endif %}
+
+    {% if breakdown %}
+      <table style="margin-top:14px;">
+        <thead>
+          <tr>
+            <th>Question</th>
+            <th>Your Answer</th>
+            <th>Correct</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in breakdown %}
+            <tr>
+              <td>{{ row.question }}</td>
+              <td>{{ row.selected }}</td>
+              <td>{{ row.correct }}</td>
+              <td>
+                {% if row.selected == row.correct %}
+                  Correct
+                {% else %}
+                  Incorrect
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+
+    <div style="margin-top:14px; display:flex; gap:14px;">
+      <a href="{% url 'student_quizzes' %}">Back to Quizzes</a>
+      <a href="{% url 'student_dashboard' %}">Dashboard</a>
+    </div>
+  </div>
+{% endblock %}

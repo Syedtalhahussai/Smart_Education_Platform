@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}AI Study Assistant | EduPulse AI{% endblock %}
+{% block nav %}{% include "student/_nav.html" %}{% endblock %}
+{% block content %}
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+  <div class="card" style="margin-top:18px;">
+    <h3>Generative AI Study Studio</h3>
+    <form method="post">
+      {% csrf_token %}
+      <select name="mode">
+        <option value="Study Notes">Study Notes</option>
+        <option value="MCQs">MCQs</option>
+        <option value="Simple Explanation">Simple Explanation</option>
+        <option value="Summary">Summary</option>
+        <option value="Q&amp;A">Educational Q&amp;A</option>
+      </select>
+      <textarea name="prompt_text" rows="5" placeholder="Enter topic, notes, or question..." required></textarea>
+      <button type="submit">Generate Content</button>
+    </form>
+    {% if genai_output %}<pre>{{ genai_output }}</pre>{% endif %}
+  </div>
+{% endblock %}

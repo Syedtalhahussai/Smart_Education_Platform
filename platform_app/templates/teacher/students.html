@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Students & At-Risk | EduPulse AI{% endblock %}
+{% block nav %}{% include "teacher/_nav.html" %}{% endblock %}
+{% block content %}
+  <div class="card" style="margin-top:18px;">
+    <h3>Students List &amp; At-Risk Detection</h3>
+    <table>
+      <thead>
+        <tr><th>Student</th><th>Attendance</th><th>Assignments</th><th>Score</th><th>Risk</th><th>Action</th></tr>
+      </thead>
+      <tbody>
+        {% for s in students %}
+          <tr>
+            <td>{{ s.name }}</td>
+            <td>{{ s.attendance }}%</td>
+            <td>{{ s.assignments }}%</td>
+            <td>{{ s.score }}</td>
+            <td>{{ s.risk }}</td>
+            <td><a href="{% url 'teacher_student_detail' s.id %}">Detail</a></td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="6">No student records found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
